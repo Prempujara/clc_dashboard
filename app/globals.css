@@ -1,26 +1,177 @@
 @import "tailwindcss";
 
+html,
+body {
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* =========================
+     CLC COLORS
+  ========================= */
+
+  --clc-bg: #f7f7f7;
+
+  --clc-surface: #ffffff;
+
+  --clc-text: #111827;
+
+  --clc-muted: #6b7280;
+
+  --clc-green: #8bc53f;
+
+  --clc-pink: #f4a6b7;
+
+  --clc-blue: #7ab6e8;
+
+  --clc-pink: #f4a6b7;;
+
+  --clc-border: #d1d5db;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* =========================
+   BODY
+========================= */
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(244, 166, 183, 0.18),
+      transparent 20%
+    ),
+
+    radial-gradient(
+      circle at bottom left,
+      rgba(122, 182, 232, 0.18),
+      transparent 25%
+    ),
+
+    #f7f7f7;
+
+  color: var(--clc-text);
+
+  overflow-x: hidden;
+
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =========================
+   MAIN GRADIENT
+========================= */
+
+.clc-gradient {
+  background: linear-gradient(
+    135deg,
+    #7ab6e8 0%,
+    #f4a6b7 100%
+  );
+}
+
+/* =========================
+   CARD
+========================= */
+
+.clc-card {
+  background: rgba(255,255,255,0.88);
+
+  border: 1px solid rgba(255,255,255,0.6);
+
+  backdrop-filter: blur(12px);
+
+  box-shadow:
+    0 10px 30px rgba(0,0,0,0.06);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border 0.3s ease;
+}
+
+/* =========================
+   CARD HOVER
+========================= */
+
+.clc-card:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 14px 34px rgba(0,0,0,0.08);
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.clc-button {
+  background: linear-gradient(
+    135deg,
+    #7ab6e8,
+    #8b5cf6
+  );
+
+  color: white;
+
+  border: none;
+
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.clc-button:hover {
+  transform: translateY(-1px);
+
+  opacity: 0.95;
+}
+
+/* =========================
+   INPUT
+========================= */
+
+.clc-input {
+  background: white;
+
+  border: 1px solid #d1d5db;
+
+  color: black;
+}
+
+.clc-input:focus {
+  outline: none;
+
+  border-color: #8b5cf6;
+}
+
+/* =========================
+   GRADIENT TEXT
+========================= */
+
+.gradient-text {
+  background: linear-gradient(
+    90deg,
+    #7ab6e8,
+    #8b5cf6,
+    #f4a6b7
+  );
+
+  -webkit-background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+}
+
+/* =========================
+   SCROLLBAR
+========================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+
+  border-radius: 999px;
 }
